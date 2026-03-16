@@ -1,23 +1,24 @@
-import Navbar from "@/components/Navbar"
 import Hero from "@/components/Hero"
 import Services from "@/components/Services"
 import QuoteEstimator from "@/components/QuoteEstimator"
-import Footer from "@/components/Footer"
+import BeforeAfter from "@/components/BeforeAfter"
 
-export default function Home() {
-  return (
-    <main>
+export default function Home(){
 
-      <Navbar/>
+return(
 
-      <Hero/>
+<main>
 
-      <Services/>
+<Hero/>
 
-      <QuoteEstimator/>
+<Services/>
 
-      <Footer/>
+<BeforeAfter/>
 
-    </main>
-  )
+<QuoteEstimator/>
+
+</main>
+
+)
+
 }

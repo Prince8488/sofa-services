@@ -2,46 +2,59 @@
 
 import { useState } from "react"
 
-export default function QuoteEstimator() {
+export default function QuoteEstimator(){
 
-  const [type,setType] = useState("")
-  const [price,setPrice] = useState<number | null>(null)
+const [price,setPrice] = useState<number>()
 
-  const estimate = () => {
+function estimate(service:string){
 
-    if(type==="repair") setPrice(2000)
-    if(type==="upholstery") setPrice(6000)
-    if(type==="cleaning") setPrice(1500)
-  }
+if(service==="repair") setPrice(2000)
+if(service==="cleaning") setPrice(1500)
+if(service==="upholstery") setPrice(6000)
 
-  return (
-    <div className="p-10 text-center">
+}
 
-      <h2 className="text-3xl font-bold">Instant Quote</h2>
+return(
 
-      <select
-        className="border p-3 mt-6"
-        onChange={(e)=>setType(e.target.value)}
-      >
-        <option>Select Service</option>
-        <option value="repair">Sofa Repair</option>
-        <option value="upholstery">Upholstery</option>
-        <option value="cleaning">Cleaning</option>
-      </select>
+<div id="quote" className="text-center py-16">
 
-      <button
-        onClick={estimate}
-        className="ml-4 bg-black text-white px-4 py-3"
-      >
-        Estimate
-      </button>
+<h2 className="text-3xl font-bold">
+Instant Quote
+</h2>
 
-      {price && (
-        <p className="mt-6 text-xl">
-          Estimated Cost: ₹{price}
-        </p>
-      )}
+<div className="flex justify-center gap-4 mt-6">
 
-    </div>
-  )
+<button
+onClick={()=>estimate("repair")}
+className="bg-gray-800 text-white px-4 py-2"
+>
+Repair
+</button>
+
+<button
+onClick={()=>estimate("cleaning")}
+className="bg-gray-800 text-white px-4 py-2"
+>
+Cleaning
+</button>
+
+<button
+onClick={()=>estimate("upholstery")}
+className="bg-gray-800 text-white px-4 py-2"
+>
+Upholstery
+</button>
+
+</div>
+
+{price && (
+<p className="mt-6 text-xl">
+Estimated Price ₹{price}
+</p>
+)}
+
+</div>
+
+)
+
 }
